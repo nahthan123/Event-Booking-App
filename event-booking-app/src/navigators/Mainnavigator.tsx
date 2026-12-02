@@ -1,15 +1,25 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import TabNavigator from './TabNavigator'
+import React from 'react';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import TabNavigator from './TabNavigator';
+import CustomDrawerContent from './CustomDrawerContent';
+
+const Drawer = createDrawerNavigator();
 
 const Mainnavigator = () => {
-    const Stack = createNativeStackNavigator();
   return (
-    <Stack.Navigator screenOptions={{headerShown: false}}>
-      <Stack.Screen name='Main' component={TabNavigator} />
-    </Stack.Navigator>
-  )
-}
+    <Drawer.Navigator 
+      id={undefined}
+      drawerContent={(props) => <CustomDrawerContent {...props} />}
+      screenOptions={{ 
+        headerShown: false,
+        drawerStyle: {
+          width: '75%',
+        }
+      }}
+    >
+      <Drawer.Screen name='TabNavigator' component={TabNavigator} />
+    </Drawer.Navigator>
+  );
+};
 
-export default Mainnavigator
+export default Mainnavigator;
